@@ -63,10 +63,11 @@ function ManageCategory(){
     <div className="container" data-aos="fade-up" data-aos-delay={100}>
       <div className="row gy-4  justify-content-center align-items-center">
       
-        <div className="col-lg-8 ">
+        <div className="col-12 col-lg-10 ">
           {/* form here */}
 
- <table class="table">
+ <div className="table-responsive shadow-sm rounded">
+ <table className="table align-middle mb-0">
   <thead>
     <tr>
       <th scope="col">Sr No.</th>
@@ -81,21 +82,21 @@ function ManageCategory(){
   <tbody>
      {
       Data.map((el,index)=>{
-        return <>
-        <tr>
+        return (
+        <tr key={el.id || index}>
           <th scope="row">{index+1}</th>
           <td>{el.categoryName}</td>
           <td>{el.description}</td>
           <td><img width={50} src={el.Image} alt="" /></td>
-          <td><button onClick={(id)=>{
+          <td><button onClick={()=>{
             cateDelete(el.id);
-          }}  className="btn btn-danger">Delete</button></td>
+          }}  className="btn btn-danger btn-sm">Delete</button></td>
           
-          <td><Link to={"/admin/updateCategory/"+ el.id} className="btn btn-primary">Update</Link></td>
+          <td><Link to={"/admin/updateCategory/"+ el.id} className="btn btn-primary btn-sm">Update</Link></td>
 
           <td>{el.status?"Active":"Block"}</td>
         </tr>
-        </>
+        )
       })
      }
 
@@ -103,6 +104,7 @@ function ManageCategory(){
    
   </tbody>
 </table>
+</div>
           
         </div>
         {/* End Contact Form */}

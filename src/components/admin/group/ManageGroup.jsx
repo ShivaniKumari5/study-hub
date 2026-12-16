@@ -77,9 +77,10 @@ function ManageGroup() {
         <div className="container" data-aos="fade-up" data-aos-delay={100}>
           <div className="row gy-4  justify-content-center align-items-center">
 
-            <div className="col-lg-8 mt-5 ">
+            <div className="col-12 col-lg-10 mt-5 ">
               {/* form here */}
-              <table className="table "  >
+              <div className="table-responsive shadow-sm rounded">
+              <table className="table align-middle mb-0"  >
                 <thead>
                   <tr>
                     <th scope="col">Sr No.</th>
@@ -98,8 +99,8 @@ function ManageGroup() {
                 <tbody>
                   {
                     data.map((el,i) => {
-                      return <>
-                        <tr>
+                      return (
+                        <tr key={el.id || i}>
                           <th scope="row">{i+1}</th>
                           <td>{el.groupName}</td>
                           <td>{el.description}</td>
@@ -109,19 +110,19 @@ function ManageGroup() {
                             catedata?.find((c) => c.id == el.cateId)?.categoryName
                           }
                           </td>
-                          <td><button onClick={(id) => {
+                          <td><button onClick={() => {
                             groupDelete(el.id);
-                          }} className="btn btn-danger">Delete</button></td>
+                          }} className="btn btn-danger btn-sm">Delete</button></td>
 
-                          <td><Link to={"/admin/updateGroup/" + el.id} className="btn btn-primary">Update</Link></td>
+                          <td><Link to={"/admin/updateGroup/" + el.id} className="btn btn-primary btn-sm">Update</Link></td>
 
                           <td><Link  to ={"/admin/viewgroupdetails/"+el.id}
-                           className="btn btn-primary">ViewDetails</Link></td>
+                           className="btn btn-primary btn-sm">ViewDetails</Link></td>
 
                        
                           <td>{el.status ? "Active" : "Block"}</td>  
                         </tr>
-                      </>
+                      )
                     })
                   }
 
@@ -129,6 +130,7 @@ function ManageGroup() {
 
                 </tbody>
               </table>
+              </div>
 
             </div>
             {/* End Contact Form */}

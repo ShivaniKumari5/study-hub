@@ -86,7 +86,7 @@ let imageUrl=await CloudinaryServices.uploadImage(profile);
             data-aos-delay={200}
             onSubmit={handleChange}
           >
-            <div className="row gy-4 p-5 d-flex justify-content-center align-items-center">
+            <div className="row gy-4 p-3 p-md-5 d-flex justify-content-center align-items-center">
              
               <div className="col-md-8 ">
                 <input

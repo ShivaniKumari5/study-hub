@@ -218,128 +218,128 @@ function ViewDoubt() {
 
             {replyModal && (
 
-  <div
-    className="modal show d-block"
-    tabIndex="-1"
-    style={{
-      backgroundColor: "rgba(0,0,0,0.6)",
-      zIndex: 1055
-    }}
-  >
+              <div
+                className="modal show d-block"
+                tabIndex="-1"
+                style={{
+                  backgroundColor: "rgba(0,0,0,0.6)",
+                  zIndex: 1055
+                }}
+              >
 
-    <div className="modal-dialog modal-dialog-centered">
+                <div className="modal-dialog modal-dialog-centered">
 
-      <div className="modal-content">
+                  <div className="modal-content">
 
-        <div className="modal-header">
+                    <div className="modal-header">
 
-          <h5 className="modal-title">
-            <i className="bi bi-reply me-2"></i>
-            Reply to Doubt
-          </h5>
+                      <h5 className="modal-title">
+                        <i className="bi bi-reply me-2"></i>
+                        Reply to Doubt
+                      </h5>
 
-          <button
-            type="button"
-            className="btn-close"
-            onClick={() => {
-              setReplyModal(false);
-              setReply("");
-              setSelectedDoubt(null);
-            }}
-          ></button>
+                      <button
+                        type="button"
+                        className="btn-close"
+                        onClick={() => {
+                          setReplyModal(false);
+                          setReply("");
+                          setSelectedDoubt(null);
+                        }}
+                      ></button>
 
-        </div>
+                    </div>
 
-        <form onSubmit={handleReply}>
+                    <form onSubmit={handleReply}>
 
-          <div className="modal-body">
+                      <div className="modal-body">
 
-            {selectedDoubt && (
+                        {selectedDoubt && (
 
-              <>
+                          <>
 
-                <div className="mb-3">
+                            <div className="mb-3">
 
-                  <label className="form-label fw-bold">
-                    Student
-                  </label>
+                              <label className="form-label fw-bold">
+                                Student
+                              </label>
 
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={selectedDoubt.studentName}
-                    readOnly
-                  />
+                              <input
+                                type="text"
+                                className="form-control"
+                                value={selectedDoubt.studentName}
+                                readOnly
+                              />
 
-                </div>
+                            </div>
 
-                <div className="mb-3">
+                            <div className="mb-3">
 
-                  <label className="form-label fw-bold">
-                    Student's Doubt
-                  </label>
+                              <label className="form-label fw-bold">
+                                Student's Doubt
+                              </label>
 
-                  <div className="p-3 bg-light border rounded">
-                    {selectedDoubt.MessageStudent}
+                              <div className="p-3 bg-light border rounded">
+                                {selectedDoubt.MessageStudent}
+                              </div>
+
+                            </div>
+
+                            <div className="mb-3">
+
+                              <label className="form-label fw-bold">
+                                Your Reply
+                              </label>
+
+                              <textarea
+                                className="form-control"
+                                rows="5"
+                                placeholder="Write your answer..."
+                                value={reply}
+                                onChange={(e) => setReply(e.target.value)}
+                              ></textarea>
+
+                            </div>
+
+                          </>
+
+                        )}
+
+                      </div>
+
+                      <div className="modal-footer">
+
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          onClick={() => {
+                            setReplyModal(false);
+                            setReply("");
+                            setSelectedDoubt(null);
+                          }}
+                        >
+                          Cancel
+                        </button>
+
+                        <button
+                          type="submit"
+                          className="btn btn-primary"
+                        >
+                          <i className="bi bi-send me-1"></i>
+                          Send Reply
+                        </button>
+
+                      </div>
+
+                    </form>
+
                   </div>
 
                 </div>
 
-                <div className="mb-3">
-
-                  <label className="form-label fw-bold">
-                    Your Reply
-                  </label>
-
-                  <textarea
-                    className="form-control"
-                    rows="5"
-                    placeholder="Write your answer..."
-                    value={reply}
-                    onChange={(e) => setReply(e.target.value)}
-                  ></textarea>
-
-                </div>
-
-              </>
+              </div>
 
             )}
-
-          </div>
-
-          <div className="modal-footer">
-
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => {
-                setReplyModal(false);
-                setReply("");
-                setSelectedDoubt(null);
-              }}
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="btn btn-primary"
-            >
-              <i className="bi bi-send me-1"></i>
-              Send Reply
-            </button>
-
-          </div>
-
-        </form>
-
-      </div>
-
-    </div>
-
-  </div>
-
-)}
           </div>
         </div>
       </section>

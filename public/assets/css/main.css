@@ -60,6 +60,11 @@
 /*--------------------------------------------------------------
 # General Styling & Shared Classes
 --------------------------------------------------------------*/
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   color: var(--default-color);
   background-color: var(--background-color);
@@ -499,10 +504,10 @@ h6 {
 
   .mobile-nav-active .mobile-nav-toggle {
     color: #fff;
-    position: absolute;
+    position: fixed;
     font-size: 32px;
-    top: 15px;
-    right: 15px;
+    top: 16px;
+    right: 16px;
     margin-right: 0;
     z-index: 9999;
   }
@@ -517,6 +522,22 @@ h6 {
 
   .mobile-nav-active .navmenu>ul {
     display: block;
+  }
+
+  .navmenu .btn-getstarted,
+  .navmenu .btn-getstarted:focus {
+    margin: 8px 20px;
+    width: calc(100% - 40px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .header .logo h1 {
+    font-size: 24px;
   }
 }
 

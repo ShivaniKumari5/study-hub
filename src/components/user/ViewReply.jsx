@@ -17,7 +17,6 @@ function ViewReply() {
         setData(data);
     }
 
-
     return (
         <main className="main">
             {/* Page Title */}
@@ -32,16 +31,9 @@ function ViewReply() {
                         </div>
                     </div>
                 </div>
-                <nav className="breadcrumbs">
-                    {/* <div className="container">
-            <ol>
-              <li>
-                <Link to="/admin">Admin</Link>
-              </li>
-              <li className="current">Manage Meetings</li>
-            </ol>
-          </div> */}
-                </nav>
+                {/* <nav className="breadcrumbs">
+                    
+                </nav> */}
             </div>
 
             <section className="section">

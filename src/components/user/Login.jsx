@@ -14,8 +14,6 @@ function Login(){
    
     let result = await UserServices.Login(email,password);
     console.log(result);
-    // console.log(email);
-    // console.log(password);
     if(result==1){
       toast.success("loggedin successfully")
       nav('/admin');
@@ -70,7 +68,7 @@ function Login(){
             data-aos-delay={200}
             onSubmit={handleChange}
           >
-            <div className="row gy-4 p-5 d-flex justify-content-center align-items-center">
+            <div className="row gy-4 p-3 p-md-5 d-flex justify-content-center align-items-center">
              
               <div className="col-md-8 ">
                 <input

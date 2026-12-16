@@ -3,6 +3,7 @@ import { CategoryModel } from "../model/CategoryModel";
 import { db } from "../Firebase";
 const dbPath='category';
 class CategoryServices{
+
   async Add(Data){
     try{
         let obj=new CategoryModel();
@@ -22,11 +23,7 @@ class CategoryServices{
   async All(){
     try{
        let cateDoc= await getDocs(collection(db,dbPath))
-      //  console.log(cateDoc.docs[2].data());
-
-      // cateDoc.docs.map((el)=>{
-      //   // console.log(el.data());
-      // })                
+                     
      let categoryData= cateDoc.docs.map((el)=>{
       return{id:el.id,...el.data()}
       })
@@ -49,8 +46,7 @@ class CategoryServices{
       console.log(error);
     }
    }
-
-   
+   // fetch single
    async single(id){
     try{
       let Docs= await getDoc(doc(db,dbPath,id));
@@ -60,22 +56,6 @@ class CategoryServices{
       console.log(error);
     }
    }
-   
-   // u update
-  //  async Update(Data,id){
-  //   try{
-  //     let obj = new CategoryModel();
-  //     obj.categoryName=Data.name;
-  //     obj.description=Data.description;
-  //     obj.Image=Data.image;
-  //     await updateDoc(doc(db,dbPath,id),{...obj});
-  //     return 1;
-
-  //   }catch(error){
-  //     console.log(error);
-      
-  //   }
-  //  }
 
 
  async Update(Data, id) {
