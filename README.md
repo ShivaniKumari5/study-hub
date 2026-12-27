@@ -1,4 +1,8 @@
-# 📚 Study Group Platform
+Study Hub
+
+🚀 Live Demo: https://study-hub-shivani.vercel.app/
+
+💻 GitHub Repository: https://github.com/ShivaniKumari5/study-hub
 
 A full-stack **React-based Study Group Platform** for managing study groups, courses, study materials, live meetings, student enrollments, and doubts.
 
